@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>علّمني</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background-color: #fdfdfd;
+      color: #333;
+      direction: rtl;
+      text-align: right;
+    }
+
+    header {
+      background-color: #2a9d8f;
+      color: white;
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 15px;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #e9c46a;
+    }
+
+    .container {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .btn {
+      background-color: #e76f51;
+      color: white;
+      padding: 10px 25px;
+      border-radius: 25px;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 10px;
+      transition: background-color 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #f4a261;
+    }
+
+    .login-box {
+      background-color: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      max-width: 400px;
+      margin: 50px auto;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    footer {
+      background-color: #264653;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      font-size: 14px;
+      margin-top: 50px;
+    }
+
+    /* ====== Courses Page ====== */
+    .course-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .course-card {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      width: 280px;
+      padding: 25px;
+      text-align: right;
+      transition: transform 0.3s;
+    }
+
+    .course-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .course-card h3 {
+      color: #2a9d8f;
+    }
+
+    .lesson {
+      background-color: #fff;
+      border-radius: 8px;
+      padding: 15px;
+      margin: 10px auto;
+      max-width: 600px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .back-btn {
+      background-color: #2a9d8f;
+      color: white;
+      padding: 10px 25px;
+      border-radius: 25px;
+      text-decoration: none;
+      margin-top: 20px;
+      display: inline-block;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">علّمني</div>
+    <nav>
+      <ul>
+        <li><a href="#" onclick="goHome()">الرئيسية</a></li>
+        <li><a href="#" onclick="logout()">تسجيل الخروج</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container" id="main-content">
+    <!-- المحتوى يتغير هنا -->
+    <div id="login-page" class="login-box">
+      <h2>تسجيل الدخول</h2>
+      <input type="text" id="username" placeholder="اسم المستخدم" required>
+      <input type="password" id="password" placeholder="كلمة المرور" required>
+      <button class="btn" onclick="login()">دخول</button>
+      <p>ليس لديك حساب؟ <a href="#" onclick="register()">إنشاء حساب جديد</a></p>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 جميع الحقوق محفوظة - موقع علّمني</p>
+  </footer>
+
+  <script>
+    // وظيفة تسجيل الدخول البسيطة
+    function login() {
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+
+      if (user === "" || pass === "") {
+        alert("من فضلك أدخل اسم المستخدم وكلمة المرور");
+        return;
+      }
+
+      // تخزين مؤقت بالمحلي
+      localStorage.setItem("user", user);
+      showCourses();
+    }
+
+    // صفحة إنشاء حساب
+    function register() {
+      document.getElementById("main-content").innerHTML = `
+        <div class="login-box">
+          <h2>إنشاء حساب جديد</h2>
+          <input type="text" id="newuser" placeholder="اسم المستخدم الجديد" required>
+          <input type="password" id="newpass" placeholder="كلمة المرور" required>
+          <button class="btn" onclick="saveAccount()">تسجيل</button>
+          <p>لديك حساب بالفعل؟ <a href="#" onclick="goHome()">تسجيل الدخول</a></p>
+        </div>
+      `;
+    }
+
+    function saveAccount() {
+      const user = document.getElementById("newuser").value.trim();
+      const pass = document.getElementById("newpass").value.trim();
+      if (user && pass) {
+        alert("تم إنشاء الحساب بنجاح! يمكنك الآن تسجيل الدخول.");
+        goHome();
+      } else {
+        alert("يرجى إدخال جميع البيانات");
+      }
+    }
+
+    function goHome() {
+      document.getElementById("main-content").innerHTML = `
+        <div id="login-page" class="login-box">
+          <h2>تسجيل الدخول</h2>
+          <input type="text" id="username" placeholder="اسم المستخدم" required>
+          <input type="password" id="password" placeholder="كلمة المرور" required>
+          <button class="btn" onclick="login()">دخول</button>
+          <p>ليس لديك حساب؟ <a href="#" onclick="register()">إنشاء حساب جديد</a></p>
+        </div>
+      `;
+    }
+
+    function logout() {
+      localStorage.removeItem("user");
+      goHome();
+    }
+
+    // صفحة الدورات
+    function showCourses() {
+      const user = localStorage.getItem("user");
+      document.getElementById("main-content").innerHTML = `
+        <h2>مرحبًا، ${user}</h2>
+        <p>اختر المقرر الذي ترغب في دراسته:</p>
+        <div class="course-container">
+          <div class="course-card">
+            <h3>اللغة العربية</h3>
+            <p>تعلم قواعد وأساسيات اللغة العربية.</p>
+            <a href="#" class="btn" onclick="openCourse('arabic')">ابدأ المقرر</a>
+          </div>
+          <div class="course-card">
+            <h3>الرياضيات</h3>
+            <p>مفاهيم وأمثلة عملية في الحساب والهندسة.</p>
+            <a href="#" class="btn" onclick="openCourse('math')">ابدأ المقرر</a>
+          </div>
+          <div class="course-card">
+            <h3>العلوم</h3>
+            <p>اكتشف مبادئ الفيزياء والكيمياء والأحياء بطريقة شيقة.</p>
+            <a href="#" class="btn" onclick="openCourse('science')">ابدأ المقرر</a>
+          </div>
+        </div>
+      `;
+    }
+
+    // فتح صفحة المقرر
+    function openCourse(course) {
+      let content = "";
+      if (course === "arabic") {
+        content = `
+          <h2>مقرر اللغة العربية</h2>
+          <div class="lesson"><h3>الدرس 1: الجملة الاسمية</h3><p>تتكوّن الجملة الاسمية من مبتدأ وخبر...</p></div>
+          <div class="lesson"><h3>الدرس 2: أنواع الفعل</h3><p>ينقسم الفعل إلى ماضٍ ومضارع وأمر...</p></div>
+        `;
+      } else if (course === "math") {
+        content = `
+          <h2>مقرر الرياضيات</h2>
+          <div class="lesson"><h3>الدرس 1: الأعداد الصحيحة</h3><p>الأعداد الصحيحة تشمل الموجبة والسالبة والصفر...</p></div>
+          <div class="lesson"><h3>الدرس 2: العمليات الأساسية</h3><p>الجمع، الطرح، الضرب، القسمة هي الأساس في الرياضيات...</p></div>
+        `;
+      } else if (course === "science") {
+        content = `
+          <h2>مقرر العلوم</h2>
+          <div class="lesson"><h3>الدرس 1: حالات المادة</h3><p>المادة توجد في ثلاث حالات: صلبة، سائلة، غازية...</p></div>
+          <div class="lesson"><h3>الدرس 2: الكائنات الحية</h3><p>تتكون الكائنات الحية من خلايا، وهي الوحدة الأساسية للحياة...</p></div>
+        `;
+      }
+
+      document.getElementById("main-content").innerHTML = `
+        ${content}
+        <a href="#" class="back-btn" onclick="showCourses()">عودة إلى الدورات</a>
+      `;
+    }
+  </script>
+
+</body>
+</html>
